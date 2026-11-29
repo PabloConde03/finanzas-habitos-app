@@ -1,0 +1,18 @@
+,,CUENTA COLECTIVOS,FECHA,
+,,ES0000000000000000000000,27/11/2026 | 14:36:36,
+,,Titular,Saldo,
+,,TITULAR DE PRUEBA,"509,15 EUR",
+,,,,
+Movimientos,,,,
+,,,,
+FECHA OPERACIÓN,FECHA VALOR,CONCEPTO,IMPORTE EUR,SALDO
+27/11/2026,27/11/2026,"Recibo Telefonia Ejemplo Sa, Concepto: Factura Mensual",-35,509.15
+26/11/2026,26/11/2026,"Pago Movil En Parking Centro, Madrid Es, Tarj. :*1234",-3.5,544.15
+25/11/2026,25/11/2026,"Transferencia De Usuario Prueba, Concepto Varios",100,547.65
+24/11/2026,24/11/2026,"Compra Internet En Grandes Almacenes, Madrid Es, Tarj. :*1234",-120,447.65
+23/11/2026,22/11/2026,"Compra Internet En Tienda Online, Madrid Es, Tarj. :*1234",-89.9,567.65
+23/11/2026,23/11/2026,"Transferencia De Empresa Ejemplo S.L., Concepto Reembolso",250,657.55
+21/11/2026,21/11/2026,"Pago Movil En Farmacia Parque, Madrid Es, Tarj. :*1234",-18.75,407.55
+20/11/2026,20/11/2026,"Pago Movil En Cafeteria Sol, Madrid Es, Tarj. :*1234",-4.2,426.3
+20/11/2026,18/11/2026,"Compra Estacion Servicio Norte, Madrid, Tarjeta 0000000000001234 , Comision 0,00",-45,430.5
+19/11/2026,17/11/2026,"Compra Supermercado Central, Madrid, Tarjeta 0000000000001234 , Comision 0,00",-24.5,475.5
