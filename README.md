@@ -17,3 +17,5 @@ Desde `backend/`:
     npm run importar -- ../docs/ejemplos/movimientos-ejemplo.csv
 
 Las filas repetidas se ignoran, así que se puede lanzar varias veces.
+
+> Réplica en Gitea sincronizada desde GitHub (pull mirror).
