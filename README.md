@@ -1,21 +1,115 @@
 # Finanzas & Hábitos — Gestor Personal Full-Stack
 
-Aplicación web ligera para el registro diario de ingresos/gastos y el seguimiento de hábitos y rachas personales. Desarrollada como proyecto práctico para la **Unidad Didáctica 1: Control de Versiones**.
+Aplicación web ligera para registrar ingresos y gastos diarios y seguir hábitos con su racha. Es el proyecto práctico de la **UD1 · Control de versiones** (Despliegue de Aplicaciones Web, MP0614): todo el historial, las ramas, los conflictos y las réplicas de este repositorio se han trabajado sobre este código.
 
-## Arquitectura del Proyecto
+- **Backend:** Node.js + Express (API REST) + SQLite (`better-sqlite3`)
+- **Frontend:** HTML5 + Tailwind CSS (vía CDN) + JavaScript vanilla (ES6+)
+- **Control de versiones:** Git (consola y VS Code), GitHub (`origin`), Gitea autoalojado (réplica) y hook `pre-commit`
+
+## Puesta en marcha
+
+Desde la carpeta `backend/`:
+
+```powershell
+npm install
+npm start
+```
+
+Después abre <http://localhost:3000>. El propio Express sirve el frontend de `frontend/`.
+
+Importar los movimientos de ejemplo del banco (también desde `backend/`):
+
+```powershell
+npm run importar -- ../docs/ejemplos/movimientos-ejemplo.csv
+```
+
+Las filas repetidas se ignoran, así que el comando se puede lanzar varias veces.
+
+## Estructura del repositorio
 
 ```text
 finanzas-habitos-app/
-├── docs/               # Esquema relacional SQL y notas técnicas
-├── backend/            # API REST con Node.js, Express y SQLite
-└── frontend/           # Interfaz web en HTML5, Tailwind CSS y JS Vanilla
+├── backend/            API REST (src/) y script de importación CSV (scripts/)
+├── frontend/           Interfaz: index.html y js/
+├── docs/
+│   ├── capturas/       Capturas de la práctica (VS Code, Gitea, SSH)
+│   ├── ejemplos/       CSV de ejemplo con datos inventados
+│   ├── hooks/          Copia versionada del hook pre-commit
+│   └── esquema-bd.sql  Esquema de la base de datos
+└── README.md
 ```
 
-## Importar movimientos del banco
-Desde `backend/`:
+## Modelo de ramas
 
-    npm run importar -- ../docs/ejemplos/movimientos-ejemplo.csv
+| Rama | Para qué sirve |
+|------|----------------|
+| `main` | Versiones entregables. Tag `v1.0.0` anotado sobre `2c72967`. |
+| `develop` | Integración de las funcionalidades terminadas. |
+| `feature/*` | Trabajo puntual. Sale de `develop` y vuelve a `develop` con un merge. |
 
-Las filas repetidas se ignoran, así que se puede lanzar varias veces.
+Ramas de funcionalidad usadas: `feature/backend-api`, `feature/ui-base`, `feature/ui-finanzas`, `feature/ui-habitos`, `feature/pre-commit-hook`, `feature/importar-csv` y `feature/rediseno-ui`.
 
-> Réplica en Gitea sincronizada desde GitHub (pull mirror).
+## Requisitos de la UD1 → evidencia
+
+Cada fila indica el comando usado, el commit que lo demuestra y, cuando existe, la captura. El detalle de cada paso (salida del comando y explicación) está en la auditoría del proyecto.
+
+| # | Requisito | Comando o acción | Commit / paso | Captura |
+|---|-----------|------------------|---------------|---------|
+| 1 | Repositorio creado y primer commit | `git init -b main`, `git commit` | `93e00d0` | — |
+| 2 | `.gitignore` para no subir `node_modules`, `.env` ni la base de datos | Fichero versionado desde el primer commit | `93e00d0` | — |
+| 3 | Commits con mensajes claros | Formato `tipo(ámbito): descripción` | p. ej. `66699fc`, `71ca58b` | — |
+| 4 | Remoto en GitHub, `push -u` y `pull` | `git remote add origin …`, `git push -u origin main` | Paso 0.5 | — |
+| 5 | Clonar en otra carpeta | `git clone` a una carpeta de prueba | Paso C.1 | — |
+| 6 | Fusión *fast-forward* | `git merge` sin commit de fusión | `bbc2bdd` en `main` (Paso 1.7), `90afd72` en `main` (Paso 2.1) | — |
+| 7 | Fusión con commit (`--no-ff`) | `git merge --no-ff feature/importar-csv` | `870a78c` | — |
+| 8 | Fusión con commit por divergencia | `git merge feature/ui-habitos` | `83909a1` | — |
+| 9 | Conflicto provocado y resuelto a mano | Merge de `feature/ui-habitos` sobre `frontend/index.html` | `83909a1` (Paso 2.4) | — |
+| 10 | Rebase | `git rebase develop` sobre `feature/rediseno-ui` | `4f144f5` → `53be0d7` (Paso R.5) | — |
+| 11 | Revertir un commit ya publicado | `git revert 357e819` | `dfb1937` | — |
+| 12 | Cherry-pick | `git cherry-pick eece1a0` | `eece1a0` → `10cb5fe` (Paso R.8) | — |
+| 13 | Stash | `git stash` antes de un arreglo urgente | Paso R.3 | — |
+| 14 | Recuperar el remoto tras un push rechazado | `git fetch` y `git reset --hard origin/develop` | Paso R.4 | — |
+| 15 | Autoría de una línea | `git blame` | Paso R.9 | — |
+| 16 | Etiqueta anotada | `git tag -a v1.0.0 -m "…"` | `2c72967` (Paso 4.1) | — |
+| 17 | Réplica en Gitea (pull mirror) | Migración desde GitHub con «Este repositorio será una réplica» | Paso G.1, sincronización con `6b5d52d` | [01](docs/capturas/01-gitea-migracion-replica.png), [02](docs/capturas/02-gitea-replica-sincronizada.png) |
+| 18 | Actualizar la réplica con `git pull` | Fetch + fast-forward `10cb5fe..6b5d52d` | Paso G.2 | — |
+| 19 | Conexión por SSH con GitHub | Clave `id_ed25519_github` y `origin` en SSH | Paso S.1 | [05](docs/capturas/05-github-clave-ssh.png) |
+| 20 | Conexión por HTTPS | Remoto `gitea` con URL HTTPS | Paso 0.6 | — |
+| 21 | Herramienta gráfica instalada y probada | VS Code: Control de código fuente, grafo, merge y sincronización | Bloque V, merge `cbb1efd` | [06](docs/capturas/06-vscode-source-control-grafo.png) a [12](docs/capturas/12-vscode-grafo-merge.png) |
+| 22 | Git Hook `pre-commit` | Copia en `docs/hooks/`, instalada en `.git/hooks/` | `66aca94` (Paso 3.1) | — |
+
+## VS Code ↔ consola
+
+Las mismas operaciones, hechas desde la consola y desde VS Code:
+
+| Acción | Consola | VS Code | Captura |
+|--------|---------|---------|---------|
+| Ver el estado | `git status` | Panel *Control de código fuente* | [06](docs/capturas/06-vscode-source-control-grafo.png) |
+| Ver los cambios | `git diff` | Clic en el archivo modificado | [08](docs/capturas/08-vscode-diff.png) |
+| Preparar cambios | `git add` y `git diff --staged` | Botón `+` junto al archivo | [09](docs/capturas/09-vscode-staged.png) |
+| Confirmar | `git commit -m "…"` | Campo de mensaje y botón *Commit* | [10](docs/capturas/10-vscode-commit.png) |
+| Cambiar de rama | `git switch <rama>` | Selector de rama en la barra inferior | [07](docs/capturas/07-vscode-rama-cambiada.png) |
+| Ver el grafo | `git log --oneline --graph --all` | Panel *Graph* | [06](docs/capturas/06-vscode-source-control-grafo.png), [12](docs/capturas/12-vscode-grafo-merge.png) |
+| Fusionar | `git merge --no-ff <rama>` | Comando *Git: Merge Branch…* | [12](docs/capturas/12-vscode-grafo-merge.png) |
+| Sincronizar | `git pull` y `git push` | Botón *Sync Changes* | [10](docs/capturas/10-vscode-commit.png), [12](docs/capturas/12-vscode-grafo-merge.png) |
+
+## Réplica en Gitea y conexiones
+
+- **`origin`** apunta a GitHub por SSH: `git@github.com:PabloConde03/finanzas-habitos-app.git`.
+- **`gitea`** es un segundo remoto por HTTPS.
+- **Réplica:** Gitea autoalojado en Docker, en `http://localhost:3001` (el puerto 3000 lo usa la app). El repositorio se creó con *Migrar desde GitHub* marcando la opción de réplica, de modo que es un *pull mirror*: se actualiza desde GitHub y no admite escritura directa. Gitea no permite crear réplicas en su servicio público, por eso se usa una instancia propia.
+
+## Git Hooks
+
+El hook `pre-commit` vive en `docs/hooks/pre-commit`, versionado, porque los hooks de `.git/hooks/` no viajan con `git clone`. Para instalarlo en una copia nueva del repositorio:
+
+```powershell
+Copy-Item docs/hooks/pre-commit .git/hooks/pre-commit
+```
+
+Lo que comprueba antes de cada commit:
+
+1. Bloquea cualquier archivo `.env` del staging (contiene secretos).
+2. Valida la sintaxis de cada `.js` del staging con `node --check`.
+
+El fichero `.gitattributes` fuerza finales de línea LF en `docs/hooks/*`, porque Git para Windows ejecuta los hooks con `sh`, que no entiende CRLF.
