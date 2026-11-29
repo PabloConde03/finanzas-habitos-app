@@ -2,7 +2,7 @@
 
 Registro de los pasos seguidos para construir `finanzas-habitos-app` y su control de versiones con Git. Cada paso indica el comando usado, lo que hizo y el hash del commit resultante, para poder comprobarlo con `git log`.
 
-Convenciones: **⚠️** incidencia real · **🔥** trampa habitual · **📌** nota práctica.
+Convenciones: **Incidencia** = error real que ocurrió · **Trampa** = error habitual que conviene evitar · **Nota** = dato práctico.
 
 ---
 
@@ -60,7 +60,7 @@ Convenciones: **⚠️** incidencia real · **🔥** trampa habitual · **📌**
 | 29/11 | `05a2d3e` | Limpieza | Merge `--no-ff` de la rama anterior en `develop` |
 | 29/11 | `146fff8` | Limpieza | Merge `--no-ff` de `feature/deshacer-cambios` en `develop` |
 
-📌 Algunos commits existieron pero ya no están en ninguna rama, por haberse reescrito o descartado: `4f144f5` (original de R.5), `c295c9b` (R.4, descartado con `reset --hard`; solo en el reflog) y `5064021` (commit de prueba desde la web, descartado).
+**Nota:** algunos commits existieron pero ya no están en ninguna rama, por haberse reescrito o descartado: `4f144f5` (original de R.5), `c295c9b` (R.4, descartado con `reset --hard`; solo en el reflog) y `5064021` (commit de prueba desde la web, descartado).
 
 ---
 
@@ -73,7 +73,9 @@ Archivo que indica a Git qué **no** debe seguir: `node_modules/`, `.env`, `*.db
 ```bash
 git init -b main
 ```
-Crea `.git/`. ⚠️ Se ejecutó sin `-b main` y la rama quedó como `master`. Se corrigió con `git branch -m main`, que no pierde nada porque no había commits.
+Crea `.git/`.
+
+**Incidencia:** se ejecutó sin `-b main` y la rama quedó como `master`. Se corrigió con `git branch -m main`, que no pierde nada porque no había commits.
 
 ### 0.3 Identidad local
 ```bash
@@ -93,7 +95,7 @@ git log --oneline
 ```
 Salida: `93e00d0 (HEAD -> main) se inicializa repositorio con .gitignore y README`.
 
-🔥 Si un `.env` ya estaba commiteado, añadirlo al `.gitignore` **no** lo saca del repositorio. Hay que hacer `git rm --cached .env` y commitear, y aun así sigue en los commits antiguos.
+**Trampa:** si un `.env` ya estaba commiteado, añadirlo al `.gitignore` **no** lo saca del repositorio. Hay que hacer `git rm --cached .env` y commitear, y aun así sigue en los commits antiguos.
 
 ### 0.5 Conectar con GitHub
 ```bash
@@ -143,9 +145,9 @@ npm install express better-sqlite3
 | `package.json` | Sí | Dice qué librerías necesita el proyecto |
 | `package-lock.json` | Sí | Fija las versiones exactas |
 
-📌 `"type": "module"` permite `import` y `export`. `npm start` arranca el servidor y `npm run dev` lo reinicia al guardar.
+**Nota:** `"type": "module"` permite `import` y `export`. `npm start` arranca el servidor y `npm run dev` lo reinicia al guardar.
 
-⚠️ El aviso `LF will be replaced by CRLF` no es un error: Windows usa CRLF y Git guarda LF en el repositorio.
+**Nota:** el aviso `LF will be replaced by CRLF` no es un error: Windows usa CRLF y Git guarda LF en el repositorio.
 
 ### 1.4 Conexión a SQLite (`eca1c59`)
 `backend/src/db.js` abre (o crea) `backend/data/finanzas.db` y ejecuta el esquema. Exporta **una sola conexión** para toda la app. El archivo `.db` no aparece en `git status`, porque el `*.db` del `.gitignore` lo excluye.
@@ -184,9 +186,9 @@ Es un operador ternario: si se hizo ayer, la racha suma 1; si no, vuelve a 1. Si
 
 Pruebas (todas correctas): crear (`201`), repetir el nombre (`409`), completar (`200`, racha 1), completar otra vez (`409`), hábito inexistente (`404`).
 
-⚠️ `npm run dev` falla si se lanza desde la raíz, porque `npm` busca `package.json` en la carpeta actual. Se lanza desde `backend/`.
+**Trampa:** `npm run dev` falla si se lanza desde la raíz, porque `npm` busca `package.json` en la carpeta actual. Se lanza desde `backend/`.
 
-⚠️ Las rutas de `git add` son relativas a la carpeta donde estás. Costumbre: comandos Git desde la raíz del repositorio y `npm` desde `backend/`.
+**Trampa:** las rutas de `git add` son relativas a la carpeta donde estás. Costumbre: comandos Git desde la raíz del repositorio y `npm` desde `backend/`.
 
 ### 1.7 Fast-forward a `main`
 ```bash
@@ -196,7 +198,7 @@ git log --oneline --graph --all
 ```
 La salida dice `Fast-forward`. `main` no tenía commits propios, así que era antepasado directo de la rama. Git solo movió el puntero, sin commit de merge.
 
-📌 `git switch main` quita de la carpeta los archivos que solo existen en la rama (`backend/`, `docs/`). Los archivos ignorados (`node_modules/`, `backend/data/`) no se tocan.
+**Nota:** `git switch main` quita de la carpeta los archivos que solo existen en la rama (`backend/`, `docs/`). Los archivos ignorados (`node_modules/`, `backend/data/`) no se tocan.
 
 ---
 
@@ -211,7 +213,7 @@ Si `index.html` no existe en `main` y dos ramas lo crean desde cero, el conflict
 ### 2.2 Bloque de finanzas (`87c4499`)
 Rama `feature/ui-finanzas` desde `main`. Sustituye el hueco por el bloque de finanzas y añade `frontend/js/finanzas.js`.
 
-⚠️ **Orden clave:** no fusionar esta rama todavía. Si se fusionara antes, `ui-habitos` heredaría los cambios y no habría conflicto.
+**Trampa (orden clave):** no fusionar esta rama todavía. Si se fusionara antes, `ui-habitos` heredaría los cambios y no habría conflicto.
 
 ### 2.3 Bloque de hábitos (`77662f7`)
 Rama `feature/ui-habitos` desde `main` (que sigue en el esqueleto). Sustituye **la misma línea** del hueco por el bloque de hábitos. Ahora las dos ramas divergen desde `90afd72`.
@@ -240,7 +242,7 @@ El commit de merge `83909a1` tiene dos padres (`87c4499` y `77662f7`). Se ve con
 | Commit nuevo | No | Sí (dos padres) |
 | Conflicto posible | No | Sí, si tocan las mismas líneas |
 
-📌 El orden decide: la rama que se fusiona primero entra por fast-forward; la segunda necesita commit de merge y es la que choca.
+**Nota:** el orden decide: la rama que se fusiona primero entra por fast-forward; la segunda necesita commit de merge y es la que choca.
 
 ---
 
@@ -282,7 +284,9 @@ Desde VS Code (panel Source Control y Graph), sin terminal:
 
 Resultado: commit `2c72967`, merge por fast-forward y push a `origin`.
 
-⚠️ Incidencia: `git push gitea main` se quedó "cargando". gitea.com respondía bien; el push pedía credenciales y la ventana del *Credential Manager* estaba oculta. Para escribir en un remoto hacen falta credenciales; para leer un repositorio público no.
+**Incidencia:** `git push gitea main` se quedó "cargando". gitea.com respondía bien; el push pedía credenciales y la ventana del *Credential Manager* estaba oculta.
+
+**Nota:** para escribir en un remoto hacen falta credenciales; para leer un repositorio público no.
 
 ---
 
@@ -314,7 +318,7 @@ main     ──●────────────────────�
             \ v1.0.0                 / v1.1.0
 develop      ●────●───────●─────────●
 ```
-⚠️ No nombrar una rama igual que un tag (`v1.1.0`): Git avisa de `refname is ambiguous`.
+**Trampa:** no nombrar una rama igual que un tag (`v1.1.0`): Git avisa de `refname is ambiguous`.
 
 ### P. Importar CSV del banco
 
@@ -346,14 +350,17 @@ git stash pop
 | `git stash pop` | Aplica la caja y la borra |
 | `git stash apply` | Aplica la caja y la conserva |
 
-**R.4 Push rechazado y `reset --hard`.** El README de `develop` se había editado desde la web de GitHub (`f790fe5`), y en local había otro cambio (`c295c9b`). El push fue rechazado porque aceptarlo borraría `f790fe5` del remoto:
+**R.4 Push rechazado y `reset --hard`.**
+
+Comando usado para resolver el rechazo, cuando el commit local no estaba subido:
 ```bash
 git fetch origin
 git reset --hard origin/develop
 ```
-Se eligió `reset` porque `c295c9b` no estaba subido. Con commits ya subidos, la opción correcta es `revert`. `c295c9b` sigue en el reflog.
 
-🔥 `reset` reescribe la historia. Nunca usar `push --force` para resolver un rechazo sin entender qué se pierde.
+**Incidencia:** el README de `develop` se había editado desde la web de GitHub (`f790fe5`), y en local había otro cambio (`c295c9b`). El push fue rechazado porque aceptarlo borraría `f790fe5` del remoto. Se eligió `reset` porque `c295c9b` no estaba subido. `c295c9b` sigue en el reflog.
+
+**Trampa:** `reset` reescribe la historia. Con commits ya subidos, la opción correcta es `revert`. Nunca usar `push --force` para resolver un rechazo sin entender qué se pierde.
 
 **R.5 `rebase` (`4f144f5` → `53be0d7`).** Re-aplica los commits de la rama encima de `develop`, en línea recta. El commit cambia de hash porque su padre cambió. No hacerlo con commits que otra persona ya tenga.
 
@@ -367,7 +374,9 @@ Se eligió `reset` porque `c295c9b` no estaba subido. Con commits ya subidos, la
 ```powershell
 git clone https://github.com/PabloConde03/finanzas-habitos-app.git clon-prueba
 ```
-El clon trae historial, ramas remotas y tags, pero **no** trae el hook (vive en `.git/hooks/`), ni los remotos añadidos a mano (`gitea`), ni `node_modules/` ni la base de datos. ⚠️ Un zip descargado de GitHub no trae `.git/`, así que no sirve como clon.
+El clon trae historial, ramas remotas y tags, pero **no** trae el hook (vive en `.git/hooks/`), ni los remotos añadidos a mano (`gitea`), ni `node_modules/` ni la base de datos.
+
+**Trampa:** un zip descargado de GitHub no trae `.git/`, así que no sirve como clon.
 
 ### G.1 Gitea propio con pull mirror
 Para cumplir la réplica automática, se levantó Gitea en Docker, en el puerto 3001 (el 3000 es la app):
@@ -403,11 +412,15 @@ Se hicieron fetch, commit, merge y push desde Source Control. El merge `cbb1efd`
 
 **D.2 y D.12 merges `--no-ff` (`78ed432`, `d005080`).** Cada rama de documentación se fusiona en `develop` con commit de merge.
 
-**D.3 Push de `develop`.** El primer intento falló porque se ejecutó desde la raíz del workspace, que no es un repositorio (`fatal: not a git repository`). Se ejecuta dentro de `finanzas-habitos-app/`.
+**D.3 Push de `develop`.** El comando se ejecuta dentro de `finanzas-habitos-app/`.
+
+**Incidencia:** el primer intento se hizo desde la raíz del workspace, que no es un repositorio, y dio `fatal: not a git repository`.
 
 **D.4 Release `v1.1.0` (`01827c7`).** `main` recibe `develop` con `--no-ff`, y luego se crea el tag anotado `v1.1.0` y se suben ambos.
 
-**D.5 y D.6 Gitea.** Se sincronizó la réplica desde la interfaz de Gitea. El primer `git push gitea main` falló con `Failed to authenticate user`; el segundo funcionó con las mismas credenciales. El tag se subió en el primer intento.
+**D.5 y D.6 Gitea.** Se sincronizó la réplica desde la interfaz de Gitea.
+
+**Incidencia:** el primer `git push gitea main` falló con `Failed to authenticate user`. El segundo funcionó con las mismas credenciales. El tag se subió en el primer intento.
 
 **D.7 Comandos de deshacer.** Se probaron en un repositorio temporal, fuera del proyecto:
 | Comando | Historial | Staging | Directorio de trabajo |
@@ -418,13 +431,24 @@ Se hicieron fetch, commit, merge y push desde Source Control. El merge `cbb1efd`
 | `restore --source <commit> -- <archivo>` | no cambia | no cambia | cambia |
 | `rm --cached <archivo>` | no cambia | quita el archivo | conserva el archivo |
 
-**D.8 Subir un archivo por error (`edf2d0d`, `9b97158`).** Se subió `docs/notas-personales.txt`. Se corrigió con `git rm --cached` y una línea en `.gitignore`. Lección: `.gitignore` no afecta a archivos ya seguidos ni borra el historial. Si el contenido fuera sensible, habría que reescribir el historial o cambiar la credencial.
+**D.8 Subir un archivo por error (`edf2d0d`, `9b97158`).**
+
+Comando de corrección:
+```bash
+git rm --cached docs/notas-personales.txt
+```
+
+**Incidencia:** se subió `docs/notas-personales.txt`. Se corrigió con `git rm --cached` y una línea en `.gitignore`.
+
+**Trampa:** `.gitignore` no afecta a archivos ya seguidos ni borra el historial. Si el contenido fuera sensible, habría que reescribir el historial o cambiar la credencial.
 
 **D.9 y D.10.** Pruebas de `reset --soft`, `reset --mixed` y `restore --source` en la misma rama, sobre commits que solo quedan en el reflog.
 
 **D.11 Hook `commit-msg` (`837e474`).** Exige el formato `tipo(ámbito): descripción` y rechaza mensajes como `arreglos varios`. Se instala copiando `docs/hooks/commit-msg` a `.git/hooks/`. Se añadió `CHULETA-GIT.md` con los comandos usados.
 
-**D.13 Commit desde la web de GitHub (`5064021`, descartado).** Se hizo un commit desde la web en una rama nueva. Ese commit de prueba no entró en el historial: ninguna rama lo contiene. La fila del README que lo citaba se corrigió en `595ba21`.
+**D.13 Commit desde la web de GitHub (`5064021`, descartado).** Se hizo un commit desde la web en una rama nueva.
+
+**Incidencia:** ese commit de prueba no entró en el historial: ninguna rama lo contiene. La fila del README que lo citaba se corrigió en `595ba21`.
 
 **D.14 Selector de merge de VS Code.** Se abrió `Git: Merge Branch` y se canceló sin fusionar.
 
