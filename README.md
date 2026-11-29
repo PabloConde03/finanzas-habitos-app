@@ -101,8 +101,8 @@ Las mismas operaciones, hechas desde la consola y desde VS Code:
 ## Réplica en Gitea y conexiones
 
 - **`origin`** apunta a GitHub por SSH: `git@github.com:PabloConde03/finanzas-habitos-app.git`.
-- **`gitea`** es un segundo remoto por HTTPS.
-- **Réplica:** Gitea autoalojado en Docker, en `http://localhost:3001` (el puerto 3000 lo usa la app). El repositorio se creó con *Migrar desde GitHub* marcando la opción de réplica, de modo que es un *pull mirror*: se actualiza desde GitHub y no admite escritura directa. Gitea no permite crear réplicas en su servicio público, por eso se usa una instancia propia.
+- **`gitea`** es un segundo remoto por HTTPS, `https://gitea.com/PabloConde03/finanzas-habitos-app.git`. Es un repositorio normal de escritura: se usa para hacer `push` directo, y **no** es la réplica de la UD1. gitea.com no permite *pull mirrors* a usuarios, así que el repositorio se creó con una migración normal (ver `docs/AUDITORIA.md`, paso 0.6).
+- **Réplica (requisito de la UD1):** Gitea autoalojado en Docker, en `http://localhost:3001` (el puerto 3000 lo usa la app). El repositorio se creó con *Migrar desde GitHub* marcando la opción de réplica, de modo que es un *pull mirror*: se actualiza desde GitHub y no admite escritura directa. Por eso es una instancia propia y no el servicio público de gitea.com.
 
 ## Git Hooks
 
