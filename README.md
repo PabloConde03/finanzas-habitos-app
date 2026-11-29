@@ -47,7 +47,9 @@ finanzas-habitos-app/
 | `develop` | Integración de las funcionalidades terminadas. |
 | `feature/*` | Trabajo puntual. Sale de `develop` y vuelve a `develop` con un merge. |
 
-Ramas de funcionalidad usadas: `feature/backend-api`, `feature/ui-base`, `feature/ui-finanzas`, `feature/ui-habitos`, `feature/pre-commit-hook`, `feature/importar-csv` y `feature/rediseno-ui`.
+Ramas de funcionalidad usadas: `feature/backend-api`, `feature/ui-base`, `feature/ui-finanzas`, `feature/ui-habitos`, `feature/pre-commit-hook`, `feature/importar-csv`, `feature/rediseno-ui` y `feature/deshacer-cambios`.
+
+Ramas de documentación: `docs/readme-entrega`, `docs/readme-capturas`, `docs/hook-commit-msg-y-chuleta`, `docs/quitar-hash-huerfano` y `docs/auditoria-repo`, todas fusionadas en `develop` con `--no-ff`.
 
 ## Requisitos de la UD1 → evidencia
 
