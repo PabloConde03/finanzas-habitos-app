@@ -77,7 +77,7 @@ Cada fila indica el comando usado, el commit que lo demuestra y, cuando existe, 
 | 20 | Conexión por HTTPS | Remoto `gitea` con URL HTTPS | Paso 0.6 | — |
 | 21 | Herramienta gráfica instalada y probada | VS Code: Control de código fuente, grafo, merge y sincronización | Bloque V, merge `cbb1efd`, selector de merge (Paso D.14) | [06](docs/capturas/06-vscode-source-control-grafo.png), [11](docs/capturas/11-vscode-selector-merge.png), [12](docs/capturas/12-vscode-grafo-merge.png) |
 | 22 | Git Hooks `pre-commit` y `commit-msg` | Copias en `docs/hooks/`, instaladas en `.git/hooks/`; `commit-msg` exige `tipo(ámbito): descripción` | `66aca94` (Paso 3.1), `837e474` (Paso D.11) | [13](docs/capturas/13-consola-hook-rechazo.png) |
-| 23 | Commit desde la web de GitHub | *Propose changes* con nueva rama `PabloConde03-patch-1` | `5064021` (Paso D.13) | [03](docs/capturas/03-github-commit-web.png) |
+| 23 | Commit desde la web de GitHub | *Propose changes* con nueva rama `PabloConde03-patch-1` | Paso D.13 (commit de prueba desde la web, descartado del historial) | [03](docs/capturas/03-github-commit-web.png) |
 | 24 | Deshacer con `reset --soft` y `--mixed` | `git reset --soft HEAD~1` y `git reset --mixed HEAD~1` en rama de prueba | Paso D.9 (reflog) | — |
 | 25 | Recuperar un archivo con `restore --source` | `git restore --source HEAD~1 -- README.md` | Paso D.10 (reflog) | — |
 | 26 | Dejar de seguir un archivo sin borrarlo | `git rm --cached` y entrada en `.gitignore` | `9b97158` (Paso D.8) | — |
