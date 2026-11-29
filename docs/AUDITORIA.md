@@ -95,6 +95,8 @@ git log --oneline
 ```
 Salida: `93e00d0 (HEAD -> main) se inicializa repositorio con .gitignore y README`.
 
+**Nota sobre el mensaje de `93e00d0`:** el mensaje no sigue el formato `tipo(ámbito): descripción`, porque el hook `commit-msg` se añadió en el paso D.11 (`837e474`), mucho después. Ese commit es el primero del repositorio y está publicado en GitHub y en Gitea, así que reescribir su mensaje obligaría a un `push --force` y a reescribir toda la historia posterior. Se deja como está: el historial publicado no se reescribe para cumplir una norma que aún no existía. Los commits posteriores sí la cumplen.
+
 **Trampa:** si un `.env` ya estaba commiteado, añadirlo al `.gitignore` **no** lo saca del repositorio. Hay que hacer `git rm --cached .env` y commitear, y aun así sigue en los commits antiguos.
 
 ### 0.5 Conectar con GitHub
