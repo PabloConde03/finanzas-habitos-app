@@ -10,3 +10,10 @@ finanzas-habitos-app/
 ├── backend/            # API REST con Node.js, Express y SQLite
 └── frontend/           # Interfaz web en HTML5, Tailwind CSS y JS Vanilla
 ```
+
+## Importar movimientos del banco
+Desde `backend/`:
+
+    npm run importar -- ../docs/ejemplos/movimientos-ejemplo.csv
+
+Las filas repetidas se ignoran, así que se puede lanzar varias veces.
