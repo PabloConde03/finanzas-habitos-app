@@ -132,3 +132,20 @@ El fichero [`CHULETA-GIT.md`](CHULETA-GIT.md) agrupa los comandos usados en este
 
 - `03`, `11`, `01`, `02`, `05` y `06` a `12` son capturas de pantalla de la interfaz.
 - `13` y `14` son salidas reales de comandos (`git commit` rechazado por `commit-msg` y `git log --graph`) renderizadas como imagen de terminal. No son capturas de la ventana de la terminal.
+
+## Demostración de `git restore --source`
+
+Recuperar `backend/src/app.js` tal como estaba en el commit `758a074`, sin tocar el historial, y volver después a la versión de `HEAD`:
+
+```text
+$ git restore --source 758a074 -- backend/src/app.js
+$ git status --short
+ M backend/src/app.js
+$ git diff --stat
+ backend/src/app.js | 53 -----------------------------------------------------
+ 1 file changed, 53 deletions(-)
+$ git restore -- backend/src/app.js
+$ git status --short
+```
+
+La última orden no imprime nada: el fichero vuelve a coincidir con el índice y con `HEAD`. `--source` toma el contenido de un commit concreto, y sin `--source` `git restore` usa el índice.
