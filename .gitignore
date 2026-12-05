@@ -11,3 +11,5 @@ node_modules/
 *.log
 npm-debug.log*
 docs/notas-personales.txt
+.vscode/
+*.zip
