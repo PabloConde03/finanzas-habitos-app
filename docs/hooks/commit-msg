@@ -1,0 +1,21 @@
+#!/bin/sh
+# Hook commit-msg: Git lo ejecuta tras escribir el mensaje y antes de crear el commit.
+# Recibe como $1 la ruta del fichero que contiene el mensaje.
+# exit 0 -> el commit continúa  |  exit 1 -> el commit se cancela
+
+mensaje=$(head -n 1 "$1")
+
+# Merges, reversiones y releases generados por Git o por nosotros: no se validan
+case "$mensaje" in
+  "Merge "*|"Revert "*|"Release "*) exit 0 ;;
+esac
+
+# Formato esperado: tipo(ambito): descripcion  (el ambito es opcional)
+if echo "$mensaje" | grep -qE '^(feat|fix|docs|style|refactor|test|chore)(\([a-z0-9-]+\))?: .{3,}'; then
+  exit 0
+fi
+
+echo "[commit-msg] ERROR: el mensaje no sigue el formato 'tipo(ambito): descripcion'."
+echo "[commit-msg] Tipos validos: feat, fix, docs, style, refactor, test, chore"
+echo "[commit-msg] Mensaje recibido: $mensaje"
+exit 1

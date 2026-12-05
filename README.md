@@ -32,9 +32,9 @@ finanzas-habitos-app/
 ├── backend/            API REST (src/) y script de importación CSV (scripts/)
 ├── frontend/           Interfaz: index.html y js/
 ├── docs/
-│   ├── capturas/       Capturas de la práctica (VS Code, Gitea, SSH)
+│   ├── capturas/       Capturas de la práctica (VS Code, Gitea, SSH, consola)
 │   ├── ejemplos/       CSV de ejemplo con datos inventados
-│   ├── hooks/          Copia versionada del hook pre-commit
+│   ├── hooks/          Copias versionadas de los hooks pre-commit y commit-msg
 │   └── esquema-bd.sql  Esquema de la base de datos
 └── README.md
 ```
@@ -47,7 +47,9 @@ finanzas-habitos-app/
 | `develop` | Integración de las funcionalidades terminadas. |
 | `feature/*` | Trabajo puntual. Sale de `develop` y vuelve a `develop` con un merge. |
 
-Ramas de funcionalidad usadas: `feature/backend-api`, `feature/ui-base`, `feature/ui-finanzas`, `feature/ui-habitos`, `feature/pre-commit-hook`, `feature/importar-csv` y `feature/rediseno-ui`.
+Ramas de funcionalidad usadas: `feature/backend-api`, `feature/ui-base`, `feature/ui-finanzas`, `feature/ui-habitos`, `feature/pre-commit-hook`, `feature/importar-csv`, `feature/rediseno-ui` y `feature/deshacer-cambios`.
+
+Ramas de documentación: `docs/readme-entrega`, `docs/readme-capturas`, `docs/hook-commit-msg-y-chuleta`, `docs/quitar-hash-huerfano` y `docs/auditoria-repo`, todas fusionadas en `develop` con `--no-ff`.
 
 ## Requisitos de la UD1 → evidencia
 
@@ -75,8 +77,13 @@ Cada fila indica el comando usado, el commit que lo demuestra y, cuando existe, 
 | 18 | Actualizar la réplica con `git pull` | Fetch + fast-forward `10cb5fe..6b5d52d` | Paso G.2 | — |
 | 19 | Conexión por SSH con GitHub | Clave `id_ed25519_github` y `origin` en SSH | Paso S.1 | [05](docs/capturas/05-github-clave-ssh.png) |
 | 20 | Conexión por HTTPS | Remoto `gitea` con URL HTTPS | Paso 0.6 | — |
-| 21 | Herramienta gráfica instalada y probada | VS Code: Control de código fuente, grafo, merge y sincronización | Bloque V, merge `cbb1efd` | [06](docs/capturas/06-vscode-source-control-grafo.png) a [12](docs/capturas/12-vscode-grafo-merge.png) |
-| 22 | Git Hook `pre-commit` | Copia en `docs/hooks/`, instalada en `.git/hooks/` | `66aca94` (Paso 3.1) | — |
+| 21 | Herramienta gráfica instalada y probada | VS Code: Control de código fuente, grafo, merge y sincronización | Bloque V, merge `cbb1efd`, selector de merge (Paso D.14) | [06](docs/capturas/06-vscode-source-control-grafo.png), [11](docs/capturas/11-vscode-selector-merge.png), [12](docs/capturas/12-vscode-grafo-merge.png) |
+| 22 | Git Hooks `pre-commit` y `commit-msg` | Copias en `docs/hooks/`, instaladas en `.git/hooks/`; `commit-msg` exige `tipo(ámbito): descripción` | `66aca94` (Paso 3.1), `837e474` (Paso D.11) | [13](docs/capturas/13-consola-hook-rechazo.png) |
+| 23 | Commit desde la web de GitHub | *Propose changes* con nueva rama `PabloConde03-patch-1` | Paso D.13 (commit de prueba desde la web, descartado del historial) | [03](docs/capturas/03-github-commit-web.png) |
+| 24 | Deshacer con `reset --soft` y `--mixed` | `git reset --soft HEAD~1` y `git reset --mixed HEAD~1` en rama de prueba | Paso D.9 (reflog) | — |
+| 25 | Recuperar un archivo con `restore --source` | `git restore --source HEAD~1 -- README.md` | Paso D.10 (reflog) | — |
+| 26 | Dejar de seguir un archivo sin borrarlo | `git rm --cached` y entrada en `.gitignore` | `9b97158` (Paso D.8) | — |
+| 27 | Historial en consola | `git log --oneline --graph --all` | Pasos D.2 y D.4 | [14](docs/capturas/14-consola-grafo.png) |
 
 ## VS Code ↔ consola
 
@@ -96,15 +103,16 @@ Las mismas operaciones, hechas desde la consola y desde VS Code:
 ## Réplica en Gitea y conexiones
 
 - **`origin`** apunta a GitHub por SSH: `git@github.com:PabloConde03/finanzas-habitos-app.git`.
-- **`gitea`** es un segundo remoto por HTTPS.
-- **Réplica:** Gitea autoalojado en Docker, en `http://localhost:3001` (el puerto 3000 lo usa la app). El repositorio se creó con *Migrar desde GitHub* marcando la opción de réplica, de modo que es un *pull mirror*: se actualiza desde GitHub y no admite escritura directa. Gitea no permite crear réplicas en su servicio público, por eso se usa una instancia propia.
+- **`gitea`** es un segundo remoto por HTTPS, `https://gitea.com/PabloConde03/finanzas-habitos-app.git`. Es un repositorio normal de escritura: se usa para hacer `push` directo, y **no** es la réplica de la UD1. gitea.com no permite *pull mirrors* a usuarios, así que el repositorio se creó con una migración normal (ver `docs/AUDITORIA.md`, paso 0.6).
+- **Réplica (requisito de la UD1):** Gitea autoalojado en Docker, en `http://localhost:3001` (el puerto 3000 lo usa la app). El repositorio se creó con *Migrar desde GitHub* marcando la opción de réplica, de modo que es un *pull mirror*: se actualiza desde GitHub y no admite escritura directa. Por eso es una instancia propia y no el servicio público de gitea.com.
 
 ## Git Hooks
 
-El hook `pre-commit` vive en `docs/hooks/pre-commit`, versionado, porque los hooks de `.git/hooks/` no viajan con `git clone`. Para instalarlo en una copia nueva del repositorio:
+Los hooks `pre-commit` y `commit-msg` viven en `docs/hooks/`, versionados, porque los hooks de `.git/hooks/` no viajan con `git clone`. Para instalarlos en una copia nueva del repositorio:
 
 ```powershell
 Copy-Item docs/hooks/pre-commit .git/hooks/pre-commit
+Copy-Item docs/hooks/commit-msg .git/hooks/commit-msg
 ```
 
 Lo que comprueba antes de cada commit:
@@ -113,3 +121,31 @@ Lo que comprueba antes de cada commit:
 2. Valida la sintaxis de cada `.js` del staging con `node --check`.
 
 El fichero `.gitattributes` fuerza finales de línea LF en `docs/hooks/*`, porque Git para Windows ejecuta los hooks con `sh`, que no entiende CRLF.
+
+3. `commit-msg` exige el formato `tipo(ámbito): descripción` (tipos: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`). No valida los mensajes de `Merge`, `Revert` ni `Release`.
+
+## Chuleta de comandos
+
+El fichero [`CHULETA-GIT.md`](CHULETA-GIT.md) agrupa los comandos usados en este proyecto por tarea, con el paso de la auditoría donde se practicaron.
+
+## Notas sobre las capturas
+
+- `03`, `11`, `01`, `02`, `05` y `06` a `12` son capturas de pantalla de la interfaz.
+- `13` y `14` son salidas reales de comandos (`git commit` rechazado por `commit-msg` y `git log --graph`) renderizadas como imagen de terminal. No son capturas de la ventana de la terminal.
+
+## Demostración de `git restore --source`
+
+Recuperar `backend/src/app.js` tal como estaba en el commit `758a074`, sin tocar el historial, y volver después a la versión de `HEAD`:
+
+```text
+$ git restore --source 758a074 -- backend/src/app.js
+$ git status --short
+ M backend/src/app.js
+$ git diff --stat
+ backend/src/app.js | 53 -----------------------------------------------------
+ 1 file changed, 53 deletions(-)
+$ git restore -- backend/src/app.js
+$ git status --short
+```
+
+La última orden no imprime nada: el fichero vuelve a coincidir con el índice y con `HEAD`. `--source` toma el contenido de un commit concreto, y sin `--source` `git restore` usa el índice.
