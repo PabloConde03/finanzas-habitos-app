@@ -10,11 +10,12 @@ Convenciones: **Incidencia** = error real que ocurrió · **Trampa** = error hab
 
 | Rama | Apunta a | GitHub (`origin`) | Gitea (`gitea`) |
 |---|---|---|---|
-| `main` | `01827c7` (`v1.1.0`) | sincronizada | sincronizada |
-| `develop` | `146fff8` | sincronizada | sincronizada |
+| `main` | último merge de `develop` (07/12); se ve con `git log -1 main` | sincronizada | sincronizada |
+| `develop` | último merge `--no-ff` de una rama `docs/*` (07/12); `git log -1 develop` | sincronizada | sincronizada |
 
-- **Tags:** `v1.0.0` (anotado, objeto `915f282`, commit `2c72967`) y `v1.1.0` (anotado, objeto `2aff98f`, commit `01827c7`).
-- Las ramas `feature/*` y `docs/*` que se usaron ya están fusionadas en `develop` y borradas en local. Su historia sigue en `develop`.
+- **Tags:** `v1.0.0` (anotado, objeto `915f282`, commit `2c72967`) y `v1.1.0` (anotado, objeto `2aff98f`, commit `01827c7`). No se ha creado ningún tag después de `v1.1.0`.
+- Las ramas `feature/*` y `docs/*` que se usaron ya están fusionadas en `develop`. Su historia sigue en `develop`, y desde el 05/12 también en `main`.
+- La tabla no cita el hash de la punta de `main` ni de `develop`, porque cada actualización de este fichero crea un commit nuevo y lo dejaría desfasado. El último hash comprobado está en la cronología.
 
 ---
 
@@ -59,6 +60,27 @@ Convenciones: **Incidencia** = error real que ocurrió · **Trampa** = error hab
 | 29/11 | `595ba21` | Limpieza | Quita del README el hash de un commit descartado (`docs/quitar-hash-huerfano`) |
 | 29/11 | `05a2d3e` | Limpieza | Merge `--no-ff` de la rama anterior en `develop` |
 | 29/11 | `146fff8` | Limpieza | Merge `--no-ff` de `feature/deshacer-cambios` en `develop` |
+| 29/11 | `0325364` | Doc. | Auditoría del repositorio en Markdown y HTML (rama `docs/auditoria-repo`) |
+| 29/11 | `00e62dc` | Doc. | Sustituye el HTML de la auditoría por un PDF |
+| 29/11 | `9d1e72f` | Doc. | Leyenda de la auditoría con etiquetas de texto en lugar de emojis |
+| 29/11 | `7c861b1` | Doc. | README: qué remoto es la réplica y cuál es el de escritura |
+| 29/11 | `4e7c6ba` | Doc. | Explica por qué el commit inicial no sigue el formato |
+| 29/11 | `c828d87` | Doc. | Merge `--no-ff` de `docs/auditoria-repo` en `develop` |
+| 29/11 | `939bf37` | Doc. | README: lista las ramas de funcionalidad y de documentación que faltaban |
+| 29/11 | `2377ddd` | Doc. | Merge `--no-ff` de `docs/readme-ramas` en `develop` |
+| 05/12 | `7a5c033` | E.1 | `.gitignore`: ignora `.vscode/` y los ZIP de entrega |
+| 05/12 | `6781399` | E.2 | README: demostración de `git restore --source` con salida real |
+| 05/12 | `ad0d0f4` | E.3 | Hooks versionados con bit de ejecución (modo `100644` → `100755`) |
+| 05/12 | `74d3068` | E.4 | Merge de `develop` en `main` |
+| 07/12 | `b1257c0` | E.5 | `backend/.npmrc` (`ignore-scripts=true`) y puerto por defecto 3001 (`feature/arranque-limpio`) |
+| 07/12 | `7aa2783` | E.5 | Merge `--no-ff` de `feature/arranque-limpio` en `develop` |
+| 07/12 | `8a05bd3` | E.5 | Merge de `develop` en `main` |
+| 07/12 | `d40c9ba` | E.6 | `package-lock.json` estable tras `npm install` (`feature/lockfile-npm`) |
+| 07/12 | `202b42d` | E.6 | Merge `--no-ff` de `feature/lockfile-npm` en `develop` |
+| 07/12 | `e942d6c` | E.7 | README: el hash previo al rebase ya no existe; ramas nuevas (`docs/readme-rebase`) |
+| 07/12 | `158133a` | E.7 | Merge `--no-ff` de `docs/readme-rebase` en `develop` |
+| 07/12 | `c9140a6` | E.7 | Merge de `develop` en `main` |
+| 07/12 | — | E.8 | Esta actualización de la auditoría (`docs/auditoria-al-dia`), fusionada en `develop` y en `main` |
 
 **Nota:** algunos commits existieron pero ya no están en ninguna rama, por haberse reescrito o descartado: `4f144f5` (original de R.5), `c295c9b` (R.4, descartado con `reset --hard`; solo en el reflog) y `5064021` (commit de prueba desde la web, descartado).
 
@@ -460,6 +482,39 @@ git rm --cached docs/notas-personales.txt
 - `595ba21`: quita del README el hash de `5064021`. Se fusionó en `develop` con `05a2d3e`.
 - `146fff8`: fusiona `feature/deshacer-cambios` en `develop`. Solo añadía la línea de `.gitignore` para `docs/notas-personales.txt`.
 - Se borraron en local las ramas ya fusionadas con `git branch -d`. Los commits siguen en `develop`.
+
+### E. Preparación del examen (05/12 y 07/12)
+
+**E.1 a E.3 (`7a5c033`, `6781399`, `ad0d0f4`).** Ajustes antes del examen, hechos en `develop`: `.gitignore` para `.vscode/` y los ZIP, la demostración de `git restore --source` en el README y el bit de ejecución de los hooks en el índice:
+```bash
+git update-index --chmod=+x docs/hooks/pre-commit docs/hooks/commit-msg
+git ls-files -s docs/hooks    # modo 100755
+```
+En Windows el bit no cambia nada (Git for Windows ejecuta los hooks con `sh`), pero en Linux un hook sin `+x` no se ejecuta.
+
+**E.4 Merge de `develop` en `main` (`74d3068`).** `main` recibe todo lo hecho desde `v1.1.0`.
+
+**E.5 Arranque limpio (`b1257c0`).** Al probar el proyecto en un clon limpio aparecieron dos fallos:
+
+**Incidencia:** `npm install` fallaba con `gyp ERR!`. npm intentaba recompilar `better-sqlite3` con `node-gyp`, y eso exige Visual Studio C++. `better-sqlite3` 13 ya trae el binario para Windows (`prebuilds/win32-x64.node`), así que se añadió `backend/.npmrc`:
+```ini
+ignore-scripts=true
+```
+`npm start` y `npm run importar` siguen funcionando: `ignore-scripts` solo evita los scripts de instalación de los paquetes.
+
+**Incidencia:** la app y el Gitea local usaban los dos el puerto 3000. La app pasa a usar por defecto el 3001 (`process.env.PORT || 3001` en `app.js`).
+
+Rama `feature/arranque-limpio` desde `develop`, merge `--no-ff` en `develop` (`7aa2783`) y `develop` en `main` (`8a05bd3`).
+
+**E.6 Lockfile estable (`d40c9ba`).** Tras `npm install`, npm añadía `"hasInstallScript": true` a `package-lock.json` y el fichero quedaba modificado.
+
+**Trampa:** con el lockfile modificado, un `git commit -a` lo habría metido sin querer. Se versionó tal como lo genera npm 11, y después del `npm install` `git status` queda limpio.
+
+**E.7 README y merge final (`e942d6c`, `158133a`, `c9140a6`).** La fila del rebase del README cita `53be0d7` y explica que `4f144f5` ya no existe. Después, `develop` se fusionó en `main`.
+
+**E.8 Auditoría al día (`docs/auditoria-al-dia`).** Actualiza el estado actual y esta cronología. Sigue el mismo modelo: rama `docs/*`, merge `--no-ff` en `develop` y `develop` en `main`.
+
+Comprobación del 07/12, sobre un clon limpio del Gitea local: los 12 casos del examen (rama, merges, conflicto, rebase, cherry-pick, reset, revert, restore, remotos, push, tags, stash y hooks), y después `npm install` y `npm start` (API en `http://localhost:3001`) con `git status` limpio.
 
 ---
 
