@@ -51,7 +51,7 @@ finanzas-habitos-app/
 
 Ramas de funcionalidad usadas: `feature/backend-api`, `feature/ui-base`, `feature/ui-finanzas`, `feature/ui-habitos`, `feature/pre-commit-hook`, `feature/importar-csv`, `feature/rediseno-ui`, `feature/deshacer-cambios`, `feature/arranque-limpio` y `feature/lockfile-npm`.
 
-Ramas de documentación: `docs/readme-entrega`, `docs/readme-capturas`, `docs/hook-commit-msg-y-chuleta`, `docs/quitar-hash-huerfano`, `docs/auditoria-repo`, `docs/readme-ramas` y `docs/readme-rebase`, todas fusionadas en `develop` con `--no-ff`.
+Ramas de documentación: `docs/readme-entrega`, `docs/readme-capturas`, `docs/hook-commit-msg-y-chuleta`, `docs/quitar-hash-huerfano`, `docs/auditoria-repo`, `docs/readme-ramas`, `docs/readme-rebase` y `docs/auditoria-al-dia`, todas fusionadas en `develop` con `--no-ff`.
 
 ## Requisitos de la UD1 → evidencia
 
