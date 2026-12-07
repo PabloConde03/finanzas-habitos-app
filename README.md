@@ -49,9 +49,9 @@ finanzas-habitos-app/
 | `develop` | Integración de las funcionalidades terminadas. |
 | `feature/*` | Trabajo puntual. Sale de `develop` y vuelve a `develop` con un merge. |
 
-Ramas de funcionalidad usadas: `feature/backend-api`, `feature/ui-base`, `feature/ui-finanzas`, `feature/ui-habitos`, `feature/pre-commit-hook`, `feature/importar-csv`, `feature/rediseno-ui`, `feature/deshacer-cambios` y `feature/arranque-limpio`.
+Ramas de funcionalidad usadas: `feature/backend-api`, `feature/ui-base`, `feature/ui-finanzas`, `feature/ui-habitos`, `feature/pre-commit-hook`, `feature/importar-csv`, `feature/rediseno-ui`, `feature/deshacer-cambios`, `feature/arranque-limpio` y `feature/lockfile-npm`.
 
-Ramas de documentación: `docs/readme-entrega`, `docs/readme-capturas`, `docs/hook-commit-msg-y-chuleta`, `docs/quitar-hash-huerfano` y `docs/auditoria-repo`, todas fusionadas en `develop` con `--no-ff`.
+Ramas de documentación: `docs/readme-entrega`, `docs/readme-capturas`, `docs/hook-commit-msg-y-chuleta`, `docs/quitar-hash-huerfano`, `docs/auditoria-repo`, `docs/readme-ramas` y `docs/readme-rebase`, todas fusionadas en `develop` con `--no-ff`.
 
 ## Requisitos de la UD1 → evidencia
 
@@ -68,7 +68,7 @@ Cada fila indica el comando usado, el commit que lo demuestra y, cuando existe, 
 | 7 | Fusión con commit (`--no-ff`) | `git merge --no-ff feature/importar-csv` | `870a78c` | — |
 | 8 | Fusión con commit por divergencia | `git merge feature/ui-habitos` | `83909a1` | — |
 | 9 | Conflicto provocado y resuelto a mano | Merge de `feature/ui-habitos` sobre `frontend/index.html` | `83909a1` (Paso 2.4) | — |
-| 10 | Rebase | `git rebase develop` sobre `feature/rediseno-ui` | `4f144f5` → `53be0d7` (Paso R.5) | — |
+| 10 | Rebase | `git rebase develop` sobre `feature/rediseno-ui` | `53be0d7` (Paso R.5; el original `4f144f5` ya no existe: el rebase lo reescribió) | — |
 | 11 | Revertir un commit ya publicado | `git revert 357e819` | `dfb1937` | — |
 | 12 | Cherry-pick | `git cherry-pick eece1a0` | `eece1a0` → `10cb5fe` (Paso R.8) | — |
 | 13 | Stash | `git stash` antes de un arreglo urgente | Paso R.3 | — |
