@@ -15,7 +15,9 @@ npm install
 npm start
 ```
 
-Después abre <http://localhost:3000>. El propio Express sirve el frontend de `frontend/`.
+Después abre <http://localhost:3001> (puerto por defecto; se cambia con la variable `PORT`). El propio Express sirve el frontend de `frontend/`.
+
+`backend/.npmrc` lleva `ignore-scripts=true`: `better-sqlite3` ya trae el binario para Windows, y así `npm install` no intenta compilarlo (fallaría sin Visual Studio C++).
 
 Importar los movimientos de ejemplo del banco (también desde `backend/`):
 
@@ -47,7 +49,7 @@ finanzas-habitos-app/
 | `develop` | Integración de las funcionalidades terminadas. |
 | `feature/*` | Trabajo puntual. Sale de `develop` y vuelve a `develop` con un merge. |
 
-Ramas de funcionalidad usadas: `feature/backend-api`, `feature/ui-base`, `feature/ui-finanzas`, `feature/ui-habitos`, `feature/pre-commit-hook`, `feature/importar-csv`, `feature/rediseno-ui` y `feature/deshacer-cambios`.
+Ramas de funcionalidad usadas: `feature/backend-api`, `feature/ui-base`, `feature/ui-finanzas`, `feature/ui-habitos`, `feature/pre-commit-hook`, `feature/importar-csv`, `feature/rediseno-ui`, `feature/deshacer-cambios` y `feature/arranque-limpio`.
 
 Ramas de documentación: `docs/readme-entrega`, `docs/readme-capturas`, `docs/hook-commit-msg-y-chuleta`, `docs/quitar-hash-huerfano` y `docs/auditoria-repo`, todas fusionadas en `develop` con `--no-ff`.
 
@@ -104,7 +106,7 @@ Las mismas operaciones, hechas desde la consola y desde VS Code:
 
 - **`origin`** apunta a GitHub por SSH: `git@github.com:PabloConde03/finanzas-habitos-app.git`.
 - **`gitea`** es un segundo remoto por HTTPS, `https://gitea.com/PabloConde03/finanzas-habitos-app.git`. Es un repositorio normal de escritura: se usa para hacer `push` directo, y **no** es la réplica de la UD1. gitea.com no permite *pull mirrors* a usuarios, así que el repositorio se creó con una migración normal (ver `docs/AUDITORIA.md`, paso 0.6).
-- **Réplica (requisito de la UD1):** Gitea autoalojado en Docker, en `http://localhost:3001` (el puerto 3000 lo usa la app). El repositorio se creó con *Migrar desde GitHub* marcando la opción de réplica, de modo que es un *pull mirror*: se actualiza desde GitHub y no admite escritura directa. Por eso es una instancia propia y no el servicio público de gitea.com.
+- **Réplica (requisito de la UD1):** Gitea autoalojado en Docker, en `http://localhost:3001`. La app usa por defecto ese mismo puerto, así que, si se levanta este Gitea, la app se arranca en el 3000: `$env:PORT=3000; npm start` (con el 3000 libre). El repositorio se creó con *Migrar desde GitHub* marcando la opción de réplica, de modo que es un *pull mirror*: se actualiza desde GitHub y no admite escritura directa. Por eso es una instancia propia y no el servicio público de gitea.com.
 
 ## Git Hooks
 
