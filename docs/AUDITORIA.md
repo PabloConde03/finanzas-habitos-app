@@ -481,7 +481,7 @@ git rm --cached docs/notas-personales.txt
 ### Limpieza final
 - `595ba21`: quita del README el hash de `5064021`. Se fusionó en `develop` con `05a2d3e`.
 - `146fff8`: fusiona `feature/deshacer-cambios` en `develop`. Solo añadía la línea de `.gitignore` para `docs/notas-personales.txt`.
-- Se borraron en local las ramas ya fusionadas con `git branch -d`. Los commits siguen en `develop`.
+- Las ramas ya fusionadas en `develop` no se borraron en local, por precaución: se conservan para practicar en el examen. Sus commits están en `develop` aunque las ramas existan.
 
 ### E. Preparación del examen (05/12 y 07/12)
 
