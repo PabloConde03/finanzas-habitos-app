@@ -162,11 +162,11 @@ npm install express better-sqlite3
 
 Pruebas con `curl` (servidor en `npm run dev`):
 ```bash
-curl -i -X POST localhost:3000/api/transacciones -H "Content-Type: application/json" -d '{"tipo":"gasto","cantidad":12.5,"categoria":"comida"}'
+curl -i -X POST localhost:3001/api/transacciones -H "Content-Type: application/json" -d '{"tipo":"gasto","cantidad":12.5,"categoria":"comida"}'
 # HTTP/1.1 201 Created
-curl -i -X POST localhost:3000/api/transacciones -H "Content-Type: application/json" -d '{"tipo":"regalo","cantidad":-3}'
+curl -i -X POST localhost:3001/api/transacciones -H "Content-Type: application/json" -d '{"tipo":"regalo","cantidad":-3}'
 # HTTP/1.1 400 Bad Request
-curl localhost:3000/api/transacciones
+curl localhost:3001/api/transacciones
 ```
 - La validación está en JavaScript, en `backend/src/app.js` (línea 31), antes de tocar la base de datos. El `CHECK` de SQLite es una segunda barrera.
 - Las consultas usan `?` como parámetros: los valores se envían aparte del SQL, lo que evita la **inyección SQL**.
@@ -381,7 +381,7 @@ El clon trae historial, ramas remotas y tags, pero **no** trae el hook (vive en 
 **Trampa:** un zip descargado de GitHub no trae `.git/`, así que no sirve como clon.
 
 ### G.1 Gitea propio con pull mirror
-Para cumplir la réplica automática, se levantó Gitea en Docker, en el puerto 3001 (el 3000 es la app):
+Para cumplir la réplica automática, se levantó Gitea en Docker, en el puerto 3001 (entonces la app usaba el 3000; desde el 07/12 la app usa el 3001 por defecto, así que con este Gitea se arranca con `$env:PORT=3000; npm start`):
 ```powershell
 docker run -d --name gitea -p 3001:3000 -v gitea-data:/data gitea/gitea:latest
 ```

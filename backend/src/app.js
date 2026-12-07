@@ -6,7 +6,7 @@ import db from './db.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
-const PUERTO = process.env.PORT || 3000;
+const PUERTO = process.env.PORT || 3001;
 
 // Middleware: convierte el cuerpo JSON de las peticiones en req.body
 app.use(express.json());
